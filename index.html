@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <script>
   // 휴대폰에서는 페이지를 보여주지 않고 바로 스토어로 보낸다(예전 Dynamic Links와 같은 동작).
-  // PC나 ?stay는 새 주소로 보낸다. 이동이 막히면 아래 안내 페이지가 그대로 보인다.
+  // PC나 ?stay는 새 주소로 보낸다.
   (function () {
     var ua = navigator.userAgent || "";
     var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -25,6 +25,8 @@
     else location.replace(moved);
   })();
 </script>
+<!-- JavaScript가 꺼진 환경만 새 주소로 보낸다. 이 이동도 막히면 아래 안내 페이지가 보인다. noscript 밖에 두면 휴대폰의 스토어 이동과 경합한다. -->
+<noscript><meta http-equiv="refresh" content="0; url=https://kijige-studio.github.io/10p/"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
